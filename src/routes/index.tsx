@@ -5,6 +5,8 @@ import heroCentralFlorida from "@/assets/hero-central-florida-v2.webp";
 import coLeverai from "@/assets/co-leverai-florida-2.jpg";
 import coBreathesafe from "@/assets/co-breathesafe-florida.jpg";
 import coSolstone from "@/assets/co-solstone-florida.jpg";
+import coOckham from "@/assets/ockham-bayes.webp";
+import coMountain from "@/assets/mountain-escape.webp";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -13,7 +15,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Pearl Group Enterprises is a Central Florida family-owned company bringing together ventures in healthy buildings, technology-enabled business services and residential real estate.",
+          "Pearl Group Enterprises is a family-owned company based in Central Florida, focused on building, developing and managing a diversified portfolio of businesses and investments with a long-term perspective.",
       },
       { property: "og:title", content: "Pearl Group Enterprises" },
       {
@@ -34,7 +36,7 @@ interface Business {
   description: string;
   image: string;
   alt: string;
-  href: string;
+  href?: string;
   domain: string;
 }
 
@@ -60,6 +62,15 @@ const businesses: Business[] = [
     domain: "leversmb.com",
   },
   {
+    name: "Ockham Bayes",
+    tagline: "From evidence to action.",
+    description:
+      "Independent, multidisciplinary advisory services helping businesses and institutions assess risks and opportunities, develop effective strategies, and translate evidence into action.",
+    image: coOckham,
+    alt: "City skyline, river, green spaces and transport infrastructure in warm light",
+    domain: "ockhambayes.com",
+  },
+  {
     name: "Solstone Property Management",
     tagline: "Better property performance.",
     description:
@@ -68,6 +79,16 @@ const businesses: Business[] = [
     alt: "Refined Central Florida residence with mature landscaping in warm light",
     href: "https://solstonepm.com",
     domain: "solstonepm.com",
+  },
+  {
+    name: "Mountain Escape Rentals",
+    tagline: "Memorable mountain stays.",
+    description:
+      "Boutique vacation rental experiences in the North Georgia mountains, focused on comfort, hospitality and thoughtful property care.",
+    image: coMountain,
+    alt: "Woodland Retreat cabin and wraparound deck nestled in a North Georgia forest",
+    href: "https://www.mountainescaperentals.com",
+    domain: "mountainescaperentals.com",
   },
 ];
 
@@ -90,7 +111,7 @@ const founders = [
 
 const navLinks = [
   { label: "About", href: "#about" },
-  { label: "Our Businesses", href: "#businesses" },
+  { label: "Our Portfolio", href: "#businesses" },
   { label: "Leadership", href: "#leadership" },
 ];
 
@@ -200,16 +221,16 @@ function Index() {
             <em className="block italic text-pearl-accent">operate.</em>
           </h1>
           <p className="mt-8 max-w-xl text-base leading-relaxed text-pearl-surface/70 md:text-lg">
-            Pearl Group Enterprises is a Central Florida family-owned company that brings together
-            our ventures in healthy buildings, technology-enabled business services and residential
-            real estate.
+            Pearl Group Enterprises is a family-owned company based in Central Florida, focused on
+            building, developing and managing a diversified portfolio of businesses and investments
+            with a long-term perspective.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <a
               href="#businesses"
               className="group flex items-center gap-3 bg-pearl-accent px-7 py-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-pearl-dark transition-colors hover:bg-pearl-surface"
             >
-              Explore Our Businesses
+              Explore Our Portfolio
               <span className="transition-transform group-hover:translate-y-0.5" aria-hidden>
                 &darr;
               </span>
@@ -242,14 +263,12 @@ function Index() {
               </div>
               <div className="lg:pt-16">
                 <p className="font-serif text-2xl leading-snug md:text-3xl">
-                  Pearl Group Enterprises brings together a portfolio of purpose-built businesses
-                  and brands across healthy buildings, technology-enabled business services and
-                  residential real estate.
+                  We build and develop businesses through practical expertise, thoughtful use of
+                  technology and disciplined operations.
                 </p>
                 <p className="mt-8 leading-relaxed text-pearl-dark/60">
-                  Based in Central Florida, we combine practical expertise, thoughtful use of
-                  technology and disciplined operations with a long-term approach to building
-                  businesses and relationships.
+                  Our approach emphasizes long-term value creation, meaningful relationships and
+                  sustainable growth.
                 </p>
               </div>
             </div>
@@ -257,32 +276,33 @@ function Index() {
         </div>
       </section>
 
-      {/* Our Businesses */}
+      {/* Our Portfolio */}
       <section id="businesses" className="bg-pearl-surface">
         <div className="mx-auto max-w-7xl px-6 pb-24 md:px-10 md:pb-32">
-          <div className="mb-14 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <h2 className="font-serif text-4xl md:text-6xl">Our Businesses</h2>
-            <p className="pb-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-pearl-dark/45">
-              Three operating brands
-            </p>
+          <div className="mb-14">
+            <h2 className="font-serif text-4xl md:text-6xl">Our Portfolio</h2>
           </div>
 
-          <div className="grid gap-px border border-pearl-dark/10 bg-pearl-dark/10 md:grid-cols-3">
-            {businesses.map((co) => (
-              <Reveal key={co.name} className="h-full">
-                <a
-                  href={co.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex h-full flex-col bg-pearl-surface p-8 transition-colors hover:bg-white md:p-10"
+          <div className="flex flex-wrap justify-center">
+            {businesses.map((co) => {
+              const Card = co.href ? "a" : "div";
+              return (
+              <Reveal key={co.name} className="flex w-full flex-col border border-pearl-dark/10 md:w-1/2 lg:w-1/3">
+                <Card
+                  {...(co.href ? { href: co.href, target: "_blank", rel: "noreferrer" } : {})}
+                  className={`group flex h-full flex-col bg-pearl-surface p-8 transition-colors md:p-10 ${co.href ? "hover:bg-white" : ""}`}
                 >
                   <div className="mb-10 flex justify-end">
-                    <span
-                      className="text-pearl-gold transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                      aria-hidden
-                    >
-                      &#8599;
-                    </span>
+                    {co.href ? (
+                      <span
+                        className="text-pearl-gold transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        aria-hidden
+                      >
+                        &#8599;
+                      </span>
+                    ) : (
+                      <span aria-hidden className="invisible">&#8599;</span>
+                    )}
                   </div>
                   <h3 className="mb-4 font-serif text-2xl leading-snug md:text-[1.75rem]">
                     {co.name}
@@ -302,12 +322,13 @@ function Index() {
                     </div>
                     <span className="mt-6 flex items-center justify-between border-t border-pearl-dark/10 pt-5 text-[10px] uppercase tracking-[0.18em] text-pearl-dark/45 transition-colors group-hover:text-pearl-teal">
                       {co.domain}
-                      <span aria-hidden>&#8599;</span>
+                      {co.href ? <span aria-hidden>&#8599;</span> : null}
                     </span>
                   </div>
-                </a>
+                </Card>
               </Reveal>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -401,19 +422,23 @@ function Index() {
           </div>
           <div className="md:justify-self-end">
             <h2 className="mb-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-pearl-accent">
-              Our businesses and brands
+              Our Portfolio
             </h2>
             <ul className="flex flex-col gap-3 text-sm text-pearl-surface/70">
               {businesses.map((co) => (
                 <li key={co.name}>
-                  <a
-                    href={co.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="transition-colors hover:text-pearl-accent"
-                  >
-                    {co.name}
-                  </a>
+                  {co.href ? (
+                    <a
+                      href={co.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="transition-colors hover:text-pearl-accent"
+                    >
+                      {co.name}
+                    </a>
+                  ) : (
+                    <span>{co.name}</span>
+                  )}
                 </li>
               ))}
             </ul>
